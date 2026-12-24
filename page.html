@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Latihan ringan di rumah dengan ilustrasi, panduan repetisi, dan timer yang bisa dijeda kapan saja.">
+  <title>Home Workout | Gerak ringan di rumah</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell bar-inner">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span><span>Home <strong>Workout</strong></span></div>
+      <button class="guide-button" id="open-guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Panduan</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Gerak ringan.<br><span>Di rumah.</span></h1>
+        <p>Latihan sederhana dengan panduan gerakan dan timer. Mulai pelan, sesuai kenyamananmu.</p>
+      </div>
+      <img id="hero-art" class="hero-art" src="./mendaki.webp" alt="Pria berusia sekitar 40 tahun berolahraga mendaki bukit hijau." fetchpriority="high">
+    </section>
+
+    <section class="session-choice" aria-labelledby="choice-title">
+      <h2 id="choice-title">Pilih sesi</h2>
+      <div class="modes" role="group" aria-label="Jenis sesi">
+        <button class="mode mode-active" data-mode="light" aria-pressed="true" type="button">
+          <span class="mode-icon motion-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="m7 13 3-4 3-1 3 4 4 1m-8-3-2 6-4 4m4-4 5 1 2 4"/></svg></span>
+          <span class="mode-copy"><strong>Latihan ringan</strong><span>5 gerakan sederhana</span></span>
+          <span class="selection" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span>
+        </button>
+        <button class="mode" data-mode="recovery" aria-pressed="false" type="button">
+          <span class="mode-icon rest-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5 0-9-4-9-9 3 0 6 1 9 5 3-4 6-5 9-5 0 5-4 9-9 9Zm-4-7c0-4 2-7 4-9 2 2 4 5 4 9"/></svg></span>
+          <span class="mode-copy"><strong>Hari pemulihan</strong><span>3 gerakan dengan tempo santai</span></span>
+          <span class="selection" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workout-layout">
+      <div class="stage-column">
+      <section class="panel stage" aria-labelledby="stage-title">
+        <div class="tools">
+          <button class="demo-button" id="focus" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Mode fokus</span></button>
+          <label><input id="auto" type="checkbox" checked>Lanjut otomatis</label>
+        </div>
+        <div id="track" aria-hidden="true"></div>
+        <div class="stage-top"><span class="eyebrow" id="stage-label">GERAKAN 1 DARI 5</span><span class="state-pill" id="timer-state">Siap mulai</span></div>
+        <h2 id="stage-title" tabindex="-1">Jalan di tempat</h2>
+        <div class="exercise-body" id="exercise-body">
+          <div class="demo">
+            <svg id="exercise-art" viewBox="0 0 260 160" width="780" height="480" role="img" aria-label="Animasi instruktur laki-laki: jalan di tempat"><!-- INITIAL_POSE --></svg>
+            <p id="demo-phase" class="demo-phase"></p>
+            <div id="demo-controls" class="demo-controls" role="group" aria-label="Kontrol contoh gerakan">
+              <button id="demo-button" class="demo-button" type="button"></button>
+              <button id="demo-step" class="demo-button" type="button">Posisi berikutnya</button>
+            </div>
+          </div>
+          <div class="instructions">
+            <div id="dose" class="dose"></div>
+            <p id="instruction"></p>
+            <p id="next-move" class="next-move" hidden></p>
+          </div>
+        </div>
+        <div class="timer-row" id="timer-row">
+          <div class="timer-overview">
+            <div class="timer-readout">
+              <span class="clock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><span id="time" role="timer">00:45</span><span class="timer-caption" id="timer-caption">Waktu gerakan</span></div>
+            </div>
+            <button class="demo-button sound-button" type="button" id="sound-toggle" aria-label="Suara timer" aria-pressed="true">Suara aktif</button>
+          </div>
+          <div class="timer-actions">
+            <button class="primary" type="button" id="primary"></button>
+            <button class="secondary" type="button" id="early-rest" hidden>Istirahat</button>
+            <button class="secondary" type="button" id="skip"></button>
+          </div>
+        </div>
+        <div class="ending" id="ending" hidden>
+          <span class="ending-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2s-8.8-5-8.8-9.2a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z"/></svg></span>
+          <p id="ending-note"></p>
+          <button class="primary" type="button" id="restart">Kembali ke awal sesi</button>
+        </div>
+      </section>
+      <div class="below-stage" id="below-stage">
+        <button class="stop" type="button" id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Akhiri sesi</button>
+        <p>Kamu bisa berhenti kapan saja.</p>
+      </div>
+      </div>
+      <aside class="panel sequence" aria-labelledby="sequence-title">
+        <h2 id="sequence-title">Urutan gerakan</h2>
+        <p class="sequence-note" id="rest-summary"></p>
+        <ol id="moves"></ol>
+      </aside>
+    </div>
+
+    <details class="panel history"><summary>Riwayat latihan <span id="today"></span></summary><p id="storage"></p><ol id="log"></ol></details>
+    <footer>Home Workout <span aria-hidden="true">·</span> Gerak sesuai kenyamananmu</footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Panduan latihan</h2><button class="secondary close" id="close-guide" type="button">Tutup</button></div>
+    <ul>
+      <li>Siapkan ruang yang lapang, permukaan yang tidak licin, dan kursi kokoh tanpa roda.</li>
+      <li>Pelajari posisi lewat <strong>Putar contoh</strong> atau <strong>Posisi berikutnya</strong>. Tekan <strong>Mulai timer</strong> untuk membuka Mode fokus. Kamu punya lima detik untuk bersiap sebelum setiap gerakan.</li>
+      <li>Matikan <strong>Lanjut otomatis</strong> jika ingin menunggu setelah istirahat. Keluar dari Mode fokus tidak menghentikan timer. Gunakan Jeda untuk berhenti sementara.</li>
+      <li>Angka pengulangan mengikuti contoh di layar. Sesuaikan gerakan dengan kemampuanmu. Riwayat mencatat timer yang selesai, bukan pengukuran gerak tubuh.</li>
+      <li>Panduan suara memakai suara bahasa Indonesia jika tersedia di perangkat. Layar diusahakan tetap menyala selama timer berjalan jika browser mendukungnya.</li>
+      <li>Ketukan timer terdengar setiap detik selama gerakan. Nada berubah pada lima detik terakhir gerakan dan istirahat. Gunakan tombol <strong>Suara timer</strong> untuk menonaktifkannya.</li>
+      <li>Berhenti jika merasa nyeri, pusing, atau tidak enak badan. Jika punya kondisi kesehatan atau cedera yang memengaruhi gerak, tanyakan pilihan latihan kepada tenaga kesehatan.</li>
+    </ul>
+    <p class="guide-source"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener noreferrer">Rujukan NHS untuk push-up dinding, duduk-berdiri, dan angkat tumit</a></p>
+  </dialog>
+  <div class="sr-only" id="announcer" role="status" aria-atomic="true"></div>
+  <script>/* APPLICATION */</script>
+</body>
+</html>

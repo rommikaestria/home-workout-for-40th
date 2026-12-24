@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Latihan ringan di rumah dengan ilustrasi, panduan repetisi, dan timer yang bisa dijeda kapan saja.">
+  <title>Home Workout | Gerak ringan di rumah</title>
+  <style>:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #182444;
+  background: #f7f8fc;
+  font-synthesis: none;
+  --blue: #2956cf;
+  --blue-dark: #2147b4;
+  --muted: #50617d;
+  --line: #dce3f0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button, a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #7644e2; outline-offset: 4px; }
+button svg, .brand svg, .clock-icon svg, .ending-icon svg {
+  display: block; width: 22px; height: 22px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+a { color: var(--blue-dark); text-underline-offset: .22em; }
+[hidden] { display: none !important; }
+h1, h2, p, ol { margin: 0; }
+.shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+.topbar { background: #fff; border-bottom: 1px solid #e7ebf4; }
+.bar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 1.15rem; letter-spacing: -.025em; font-weight: 720; display: flex; align-items: center; gap: 11px; }
+.brand strong { color: var(--blue); }
+.brand-mark { height: 37px; width: 37px; color: #fff; background: var(--blue); border-radius: 11px; display: grid; place-items: center; }
+.guide-button { min-height: 44px; padding: 0 15px; border: 1px solid var(--line); color: #293b60; background: #fff; }
+.guide-button, .primary, .secondary, .stop, .demo-button {
+  border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 680;
+}
+.guide-button svg { width: 19px; height: 19px; }
+.guide-button:hover, .secondary:hover, .demo-button:hover { background: #edf2ff; }
+.hero {
+  position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden;
+  min-height: 255px; margin-top: 24px; border: 1px solid #dbe4ff; border-radius: 24px;
+  background: linear-gradient(118deg, #e9efff 10%, #e4edff 65%, #dce9ff 100%);
+}
+.hero-copy { position: relative; z-index: 1; padding: 28px 0 32px 44px; width: min(55%, 530px); }
+.hero h1 { font-size: clamp(2.8rem, 4.25vw, 4.2rem); line-height: .99; font-weight: 800; letter-spacing: -.078em; }
+.hero h1 span { color: var(--blue); }
+.hero p { color: #3d5179; font-size: 1.08rem; line-height: 1.55; max-width: 365px; margin-top: 17px; }
+.hero-art { position:absolute; width:55%; height:100%; right:0; top:0; object-fit:cover; object-position:62% center; mask-image:linear-gradient(to right, transparent, black 31%); }
+.session-choice { margin: 23px 0 22px; }
+.session-choice h2, .sequence h2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.032em; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 11px; }
+.mode {
+  border: 1px solid var(--line); border-radius: 15px; background: #fff; min-width: 0;
+  display: flex; align-items: center; text-align: left; padding: 13px 17px; gap: 13px; min-height: 76px;
+  color: inherit; transition: background .15s, border-color .15s;
+}
+.mode:hover { border-color: #8098df; }
+.mode-active { border-color: #5479df; box-shadow: inset 0 0 0 1px #5479df; background: #edf2ff; }
+.mode-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.motion-icon { background: #dce7ff; color: #2b55ce; }
+.rest-icon { background: #e2f4eb; color: #237257; }
+.mode-copy { display: grid; gap: 2px; }
+.mode-copy strong { font-size: 1.02rem; letter-spacing: -.015em; }
+.mode-copy > span { color: var(--muted); font-size: .875rem; }
+.selection { flex: none; margin-left: auto; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 100%; border: 1px solid #a1afc9; color: white; }
+.selection svg { width: 15px; height: 15px; visibility: hidden; stroke-width: 2.4; }
+.mode-active .selection { border-color: var(--blue); background: var(--blue); }
+.mode-active .selection svg { visibility: visible; }
+.workout-layout { display: grid; grid-template-columns: minmax(0, 1.94fr) minmax(0, 1fr); align-items: start; gap: 17px; }
+.panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 5px 19px #23386707; }
+.stage { padding: 20px 23px 22px; }
+.stage-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.eyebrow { color: var(--blue-dark); font-size: .81rem; line-height: 1.3; font-weight: 760; letter-spacing: .105em; }
+.state-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: #eef2fa; color: #415479; border-radius: 999px; font-size: .875rem; font-weight: 650; }
+.state-pill[data-state="running"] { background: #e4f5ed; color: #196549; }
+.state-pill[data-state="paused"] { background: #fff0dc; color: #765018; }
+.stage h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); line-height: 1.08; letter-spacing: -.055em; margin: 5px 0 15px; }
+.exercise-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 19px; }
+.demo { background: #f7f9fd; border-radius: 14px; min-width: 0; display: grid; justify-items: center; padding: 6px 9px 12px; }
+.demo #exercise-art { width: min(100%, 440px); height: auto; display: block; }
+.demo-phase {
+  min-height: 2.8em; display: grid; place-items: center; text-align: center; padding: 0 3px;
+  font-size: .95rem; line-height: 1.35; font-weight: 700; color: #3f2879;
+}
+.demo-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 5px; }
+.demo-button { min-height: 44px; border: 1px solid #cfdcf8; padding: 0 9px; color: #24458e; background: #fff; font-size: .875rem; }
+.demo-button svg { width: 16px; height: 16px; }
+.dose { display: inline-block; padding: 5px 9px; border-radius: 6px; background: #f0f4fe; color: #284da9; font-size: .875rem; font-weight: 720; }
+.instructions p { color: #435575; line-height: 1.55; margin-top: 9px; }
+.instructions .next-move { color: #293f72; font-weight: 650; }
+.timer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; padding-top: 16px; border-top: 1px solid #e7ecf5; }
+.timer-overview { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sound-button { white-space: nowrap; }
+.sound-button[aria-pressed="false"] { color: var(--muted); border-color: var(--line); }
+.timer-readout { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.clock-icon { width: 37px; height: 37px; color: #3558b1; border-radius: 10px; background: #edf2fe; display: grid; place-items: center; }
+#time { display: block; font-size: 1.85rem; font-weight: 780; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.timer-caption { display: block; color: var(--muted); font-size: .875rem; margin-top: 4px; }
+.timer-row[data-countdown] #time, .timer-row[data-countdown] .timer-caption { color: #9b380b; }
+.timer-row[data-countdown] .clock-icon { background: #fff0dc; color: #9b380b; }
+.timer-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.primary, .secondary { min-height: 48px; padding: 0 13px; line-height: 1.2; }
+.primary { border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.secondary { background: #fff; color: #2a416f; border: 1px solid var(--line); }
+.primary svg, .secondary svg, .stop svg { width: 18px; height: 18px; }
+.sequence { padding: 21px 17px 14px; }
+.sequence h2, .sequence-note { padding-inline: 4px; }
+.sequence-note { margin: 5px 0 13px; font-size: .875rem; color: var(--muted); }
+.sequence ol { list-style: none; padding: 0; display: grid; gap: 4px; }
+.move-item {
+  display: grid; width: 100%; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px;
+  align-items: center; text-align: left; border: 1px solid transparent; background: transparent;
+  padding: 7px 8px; min-height: 46px; color: #273859; border-radius: 9px;
+}
+.move-item:hover { background: #f5f7fc; }
+.move-item[aria-current="step"] { background: #edf2ff; border-color: #dae4ff; color: #234ab7; }
+.position { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 8px; background: #f0f3f9; font-size: .875rem; font-weight: 720; color: #4d5f80; }
+.move-item[aria-current="step"] .position { color: white; background: var(--blue); }
+.move-name { font-weight: 660; font-size: .925rem; }
+.move-dose { color: #4d5f80; font-size: .875rem; white-space: nowrap; }
+.below-stage { display: flex; align-items: center; gap: 13px; margin-top: 10px; }
+.below-stage p { color: var(--muted); font-size: .875rem; }
+.stop { min-height: 44px; border: 1px solid transparent; color: #943947; background: transparent; padding: 0 8px; }
+.stop:hover { background: #fcecef; }
+.ending { display: grid; justify-items: start; gap: 14px; padding-block: 8px; color: #435575; line-height: 1.55; }
+.ending-icon { padding: 12px; border-radius: 12px; color: #237257; background: #e2f4eb; }
+footer { color: var(--muted); padding: 19px 0 24px; text-align: center; font-size: .875rem; }
+footer span { padding-inline: 3px; }
+dialog { width: min(550px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; border: 1px solid var(--line); border-radius: 19px; color: #182444; padding: 23px; background: #fff; }
+dialog::backdrop { background: #16264a70; }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+dialog ul { padding-left: 21px; line-height: 1.55; }
+dialog li + li { margin-top: 10px; }
+.guide-source { font-size: .9rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 880px) {
+  .workout-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding-left: 30px; }
+  .sequence { grid-row: 2; }
+}
+@media (max-width: 560px) {
+  .shell { width: calc(100% - 28px); }
+  .bar-inner { min-height: 62px; }
+  .brand { gap: 7px; font-size: 1.05rem; }
+  .brand-mark { width: 33px; height: 33px; }
+  .guide-button { font-size: .9rem; padding: 0 9px; }
+  .hero { min-height: 212px; margin-top: 13px; border-radius: 17px; align-items: start; }
+  .hero-copy { padding: 20px 2px 19px 15px; width: 64%; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .hero p { font-size: .95rem; margin-top: 11px; line-height: 1.45; max-width: 240px; }
+  .session-choice { margin: 17px 0 16px; }
+  .modes { gap: 7px; }
+  .mode { display: grid; grid-template-columns: 1fr auto; gap: 7px 4px; padding: 9px; align-content: start; min-height: 110px; }
+  .mode-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .mode-icon svg { width: 20px; height: 20px; }
+  .mode-copy { grid-column: 1 / -1; }
+  .mode-copy strong { font-size: .94rem; }
+  .selection { grid-column: 2; grid-row: 1; }
+  .workout-layout { gap: 12px; }
+  .stage { padding: 14px; border-radius: 15px; }
+  .exercise-body { grid-template-columns: 1fr; gap: 10px; }
+  .timer-row { align-items: stretch; flex-direction: column; }
+  .timer-overview { justify-content: space-between; }
+  .timer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timer-actions .primary { grid-column: span 2; }
+  .timer-actions:has(#early-rest[hidden]) #skip { grid-column: span 2; }
+  .timer-actions .secondary { padding: 0 7px; }
+  .sequence { padding: 15px 11px 11px; border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.tools,.tools label,.history summary {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tools label {min-height:44px;font-size:.9rem;color:#294165;font-weight:650;cursor:pointer}
+.tools input {accent-color:var(--blue);width:19px;height:19px;margin:0}
+#track {display:flex;gap:6px;margin:14px 0}
+#track span {flex:1;height:6px;border-radius:6px;background:#e3e9f5}
+#track .complete {background:#188567}
+#track .passed {background:#9daabc}
+#track .active {background:var(--blue)}
+.history {margin-top:18px;padding:16px 20px}
+.history summary {cursor:pointer;font-weight:700;justify-content:flex-start;gap:10px}
+.history summary::before {content:'+';color:var(--blue);font-size:1.4rem}
+.history[open] summary::before {content:'−'}
+.history span,.history p,.history li {font-size:.92rem;color:var(--muted)}
+.history span {margin-left:auto}
+.history p,.history li {margin-top:10px}
+.history ol {padding:0;list-style:none;max-height:260px;overflow:auto}
+.stage[data-phase=end] .tools {display:none}
+.focused {overflow:hidden}
+.focused :is(.topbar,.hero,.session-choice,.sequence,.history,footer,.below-stage,.clock-icon,#demo-controls,#instruction){display:none}
+.focused .stage {
+  --ring:min(31vw,39dvh,400px); --tone:var(--blue);
+  position:fixed;inset:0;z-index:10;border:0;border-radius:0;background:white;
+  padding:clamp(12px,3dvh,38px) max(4vw,calc(50vw - 650px));overflow:auto;
+  display:grid;grid-template-columns:56% 44%;align-content:center;align-items:center;justify-items:center;
+  grid-template-areas:'tools tools' 'track track' 'label label' 'title title' 'demo clock' 'demo info' 'actions actions';
+}
+.focused .stage[data-phase=rest] {--tone:#158263}
+.focused .stage:has([data-countdown]) {--tone:#c4510c}
+.focused .tools {grid-area:tools;width:100%}
+.focused #track {grid-area:track;width:100%;margin:clamp(6px,1.5dvh,16px) 0}
+.focused .stage-top {grid-area:label;justify-content:center}
+.focused .stage h2 {grid-area:title;text-align:center;font-size:clamp(1.6rem,5dvh,3.6rem);margin:6px 0 12px}
+.focused :is(.exercise-body,.timer-row,.timer-overview) {display:contents}
+.focused .demo {grid-area:demo;width:100%;padding:0;background:transparent}
+.focused .demo #exercise-art {width:100%;height:min(50dvh,35vw);object-fit:contain}
+.focused .demo-phase {min-height:2.5em;font-size:clamp(1rem,2.6dvh,1.5rem);color:#294165}
+.focused .instructions {grid-area:info;text-align:center;align-self:start;margin-top:8px}
+.focused .dose {font-size:clamp(1rem,2.5dvh,1.5rem);background:transparent;color:var(--tone);padding:0}
+.focused .next-move {margin-top:4px;font-size:clamp(.95rem,2dvh,1.2rem)}
+.focused .timer-readout {grid-area:clock;display:grid;place-items:center;width:var(--ring);height:var(--ring);border-radius:50%;text-align:center;background:conic-gradient(var(--tone) var(--arc),#e9eef7 0);align-self:end}
+.focused .timer-readout>div {display:grid;align-content:center;width:92%;height:92%;border-radius:50%;background:white}
+.focused #time {font-size:calc(var(--ring)*.27);color:var(--tone)}
+.focused .timer-caption {font-size:clamp(.8rem,calc(var(--ring)*.078),1.4rem)}
+.focused .timer-actions {grid-area:actions;display:flex;justify-content:center;margin-top:clamp(8px,2dvh,28px)}
+.focused .timer-actions button {min-height:clamp(48px,7dvh,70px);font-size:clamp(1rem,2.2dvh,1.3rem);padding:0 1.4em}
+.focused .primary {min-width:185px}
+.focused .sound-button {grid-area:tools;justify-self:center}
+@media(max-width:720px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .focused .stage {--ring:min(48vw,24dvh);grid-template-columns:100%;padding:10px 12px max(10px,env(safe-area-inset-bottom));grid-template-areas:'tools' 'track' 'label' 'title' 'demo' 'clock' 'info' 'actions'}
+  .focused .stage h2 {font-size:clamp(1.45rem,3.8dvh,2.5rem);margin:4px 0}
+  .focused .demo #exercise-art {height:min(29dvh,59vw)}
+  .focused .demo-phase {font-size:.95rem;min-height:2.4em;line-height:1.15}
+  .focused .timer-actions {width:100%;gap:6px;margin-top:9px}
+  .focused .timer-actions button {font-size:.92rem;min-height:44px;padding:0 8px;flex:1;min-width:0}
+  .focused .timer-actions .primary {flex:1 0 100%}
+  .focused .dose {font-size:1rem}
+  .focused .next-move {font-size:.92rem;margin:0}
+  .focused .instructions {margin-top:4px}
+}
+@media(max-width:720px) {
+  .focused .sound-button {width:40px;padding:0;font-size:0;gap:0;justify-self:end}
+  .focused .tools {padding-right:46px}
+  .tools label,#focus {font-size:.81rem}
+  #focus {padding:0 7px}
+}
+@media(max-height:650px) {
+  .focused .stage {align-content:start;padding:5px 10px}
+  .focused #track {margin:4px 0}
+  .focused .demo #exercise-art {height:23dvh}
+  .focused .stage h2 {font-size:1.35rem;margin:2px 0}
+}
+@media(max-height:550px) and (orientation:landscape) {
+  .focused .stage {--ring:34dvh;grid-template-areas:'tools tools' 'track track' 'title label' 'demo clock' 'demo info' 'actions actions'}
+  .focused .demo #exercise-art {height:40dvh}
+  .focused .demo-phase,.focused .dose,.focused .next-move {font-size:.85rem;min-height:1em;margin:0}
+  .focused .timer-actions button {min-height:42px;padding:0 9px;font-size:.9rem}
+  .focused .instructions,.focused .timer-actions {margin-top:3px}
+}
+.focused .stage {align-content:safe center}
+@media(max-height:735px) and (orientation:portrait) {
+  .focused .stage {--ring:22dvh;padding:6px 10px}
+  .focused .demo #exercise-art {height:24dvh}
+  .focused #track {margin:5px 0}
+}
+@media(max-width:760px) {
+  .hero {display:block}
+  .hero-copy {width:100%;padding:21px 22px 0}
+  .hero p {max-width:100%;margin-top:10px}
+  .hero-art {position:static;display:block;width:100%;height:auto;mask-image:linear-gradient(transparent,black 17%)}
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell bar-inner">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span><span>Home <strong>Workout</strong></span></div>
+      <button class="guide-button" id="open-guide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Panduan</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Gerak ringan.<br><span>Di rumah.</span></h1>
+        <p>Latihan sederhana dengan panduan gerakan dan timer. Mulai pelan, sesuai kenyamananmu.</p>
+      </div>
+      <img id="hero-art" class="hero-art" src="./mendaki.webp" alt="Pria berusia sekitar 40 tahun berolahraga mendaki bukit hijau." fetchpriority="high">
+    </section>
+
+    <section class="session-choice" aria-labelledby="choice-title">
+      <h2 id="choice-title">Pilih sesi</h2>
+      <div class="modes" role="group" aria-label="Jenis sesi">
+        <button class="mode mode-active" data-mode="light" aria-pressed="true" type="button">
+          <span class="mode-icon motion-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="m7 13 3-4 3-1 3 4 4 1m-8-3-2 6-4 4m4-4 5 1 2 4"/></svg></span>
+          <span class="mode-copy"><strong>Latihan ringan</strong><span>5 gerakan sederhana</span></span>
+          <span class="selection" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span>
+        </button>
+        <button class="mode" data-mode="recovery" aria-pressed="false" type="button">
+          <span class="mode-icon rest-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5 0-9-4-9-9 3 0 6 1 9 5 3-4 6-5 9-5 0 5-4 9-9 9Zm-4-7c0-4 2-7 4-9 2 2 4 5 4 9"/></svg></span>
+          <span class="mode-copy"><strong>Hari pemulihan</strong><span>3 gerakan dengan tempo santai</span></span>
+          <span class="selection" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workout-layout">
+      <div class="stage-column">
+      <section class="panel stage" aria-labelledby="stage-title">
+        <div class="tools">
+          <button class="demo-button" id="focus" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Mode fokus</span></button>
+          <label><input id="auto" type="checkbox" checked>Lanjut otomatis</label>
+        </div>
+        <div id="track" aria-hidden="true"></div>
+        <div class="stage-top"><span class="eyebrow" id="stage-label">GERAKAN 1 DARI 5</span><span class="state-pill" id="timer-state">Siap mulai</span></div>
+        <h2 id="stage-title" tabindex="-1">Jalan di tempat</h2>
+        <div class="exercise-body" id="exercise-body">
+          <div class="demo">
+            <svg id="exercise-art" viewBox="0 0 260 160" width="780" height="480" role="img" aria-label="Animasi instruktur laki-laki: jalan di tempat"><rect x="28" y="4" width="204" height="152" rx="16" fill="#f7f9fd"/><ellipse cx="130" cy="147" rx="91" ry="5" fill="#e0e7ef"/><path d="M32 149h196" stroke="#b7c5d9" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -8 Q11.659999999999998 -7.68 21.999999999999996 -5.75 Q24.989999999999995 0 21.999999999999996 5.75 Q11.659999999999998 7.68 0 8 Q-4.16 0 0 -8Z" fill="#64778c" transform=" translate(127 96) rotate(84.84337984382258)"/><ellipse cx="128.97732808235625" cy="117.91096012626387" rx="5.8" ry="5.8" fill="#64778c"/><path d="M0 -5.75 Q12.3225 -5.52 23.25 -3.75 Q25.2 0 23.25 3.75 Q12.3225 5.52 0 5.75 Q-2.99 0 0 -5.75Z" fill="#64778c" transform=" translate(128.97732808235625 117.91096012626387) rotate(95.15662015617741)"/><ellipse cx="126.8876518135025" cy="140.06686116879274" rx="3.8" ry="2.5" fill="#4c6278"/><path d="M-5-3Q-2-7 2-5L7.409999999999999 -2Q13 -2 13 2.5L13 4L-5 4Z" fill="#d0dce4" transform=" translate(126.8876518135025 141.06686116879274) rotate(9.462322208025629)"/><path d="M-5 3L13 3Q14 4 13 5L-5 5Z" fill="#738da2" transform=" translate(126.8876518135025 141.06686116879274) rotate(9.462322208025629)"/><path d="M3-3L6-2 M6-2L9-1" stroke="#8da4b6" fill="none" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" transform=" translate(126.8876518135025 141.06686116879274) rotate(9.462322208025629)"/><path d="M0 -5 Q12.190000000000003 -4.8 23.000000000000004 -3.5 Q24.820000000000004 0 23.000000000000004 3.5 Q12.190000000000003 4.8 0 5 Q-2.6 0 0 -5Z" fill="#be7652" transform=" translate(131 60) rotate(104.89690267340141)"/><ellipse cx="125.08714730648043" cy="82.2269694970938" rx="3.6" ry="3.6" fill="#be7652"/><path d="M0 -3.55 Q10.600000000000005 -3.408 20.000000000000007 -2.45 Q21.274000000000008 0 20.000000000000007 2.45 Q10.600000000000005 3.408 0 3.55 Q-1.8459999999999999 0 0 -3.55Z" fill="#be7652" transform=" translate(125.08714730648043 82.2269694970938) rotate(47.60112316031905)"/><path d="M0 -6.5 Q5.607400000000001 -6.24 10.580000000000002 -5.5 Q13.440000000000001 0 10.580000000000002 5.5 Q5.607400000000001 6.24 0 6.5 Q-3.38 0 0 -6.5Z" fill="#bf6038" transform=" translate(131 60) rotate(104.89690267340147)"/><path d="M-3.1-3.3Q.7-4.1 3.8-2.5L6.2-.8Q7.5 1 5.1 3L1.5 3.8-3.5 2.4Z" fill="#bb7958" transform=" translate(138.57290553904335 96.99634067168556) rotate(47.60112316031905)"/><path d="M2.8-1.3L4.7-.8" stroke="#98634e" fill="none" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" transform=" translate(138.57290553904335 96.99634067168556) rotate(47.60112316031905)"/><path d="M0 -8 Q11.659999999999998 -7.68 21.999999999999996 -5.75 Q24.989999999999995 0 21.999999999999996 5.75 Q11.659999999999998 7.68 0 8 Q-4.16 0 0 -8Z" fill="#263d59" transform=" translate(121 96) rotate(84.84337984382262)"/><ellipse cx="122.97732808235624" cy="117.91096012626387" rx="5.8" ry="5.8" fill="#263d59"/><path d="M0 -5.75 Q12.3225 -5.52 23.25 -3.75 Q25.2 0 23.25 3.75 Q12.3225 5.52 0 5.75 Q-2.99 0 0 -5.75Z" fill="#263d59" transform=" translate(122.97732808235624 117.91096012626387) rotate(95.15662015617741)"/><path d="M119 102L120.97732808235624 116.91096012626387L119.38765181350249 137.06686116879274" stroke="#49617a" fill="none" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="120.88765181350249" cy="140.06686116879274" rx="3.8" ry="2.5" fill="#20354c"/><path d="M-5-3Q-2-7 2-5L7.409999999999999 -2Q13 -2 13 2.5L13 4L-5 4Z" fill="#fcfaf8" transform=" translate(120.88765181350249 141.06686116879274) rotate(9.462322208025617)"/><path d="M-5 3L13 3Q14 4 13 5L-5 5Z" fill="#304b62" transform=" translate(120.88765181350249 141.06686116879274) rotate(9.462322208025617)"/><path d="M3-3L6-2 M6-2L9-1" stroke="#8da4b6" fill="none" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" transform=" translate(120.88765181350249 141.06686116879274) rotate(9.462322208025617)"/><path d="M-12 4 Q-13 -2 -7 -5L7 -5Q13 -2 12 4L10 40.10452412450461Q0 46.10452412450461 -10 40.10452412450461Z" fill="#df8049" transform=" translate(127 55) rotate(3.9909130984297803)"/><path d="M-12 4Q-6 -1 -3 1L-5 39.10452412450461L-10 40.10452412450461Z" fill="#f5a36d" transform=" translate(127 55) rotate(3.9909130984297803)"/><path d="M12 4L10 40.10452412450461Q4 43.10452412450461 0 42.10452412450461L5 4Z" fill="#bf6038" transform=" translate(127 55) rotate(3.9909130984297803)"/><path d="M-7 -3Q0 5 7 -3" stroke="#983f2a" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform=" translate(127 55) rotate(3.9909130984297803)"/><path d="M-8 38.10452412450461Q0 41.10452412450461 8 38.10452412450461" stroke="#b65d37" fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" transform=" translate(127 55) rotate(3.9909130984297803)"/><path d="M0 -4.5 Q6.4477282821161115 -4.32 12.165525060596437 -4 Q14.245525060596437 0 12.165525060596437 4 Q6.4477282821161115 4.32 0 4.5 Q-2.34 0 0 -4.5Z" fill="#be7652" transform=" translate(129 42) rotate(99.46232220802563)"/><path d="M0 -5 Q12.190000000000003 -4.8 23.000000000000004 -3.5 Q24.820000000000004 0 23.000000000000004 3.5 Q12.190000000000003 4.8 0 5 Q-2.6 0 0 -5Z" fill="#e3a17b" transform=" translate(123 60) rotate(104.89690267340141)"/><ellipse cx="117.08714730648043" cy="82.2269694970938" rx="3.6" ry="3.6" fill="#e3a17b"/><path d="M0 -3.55 Q10.600000000000005 -3.408 20.000000000000007 -2.45 Q21.274000000000008 0 20.000000000000007 2.45 Q10.600000000000005 3.408 0 3.55 Q-1.8459999999999999 0 0 -3.55Z" fill="#e3a17b" transform=" translate(117.08714730648043 82.2269694970938) rotate(47.60112316031905)"/><path d="M0 -6.5 Q5.607399999999998 -6.24 10.579999999999997 -5.5 Q13.439999999999998 0 10.579999999999997 5.5 Q5.607399999999998 6.24 0 6.5 Q-3.38 0 0 -6.5Z" fill="#f5a36d" transform=" translate(123 60) rotate(104.89690267340139)"/><path d="M-3.1-3.3Q.7-4.1 3.8-2.5L6.2-.8Q7.5 1 5.1 3L1.5 3.8-3.5 2.4Z" fill="#e3a17b" transform=" translate(130.57290553904335 96.99634067168556) rotate(47.60112316031905)"/><path d="M2.8-1.3L4.7-.8" stroke="#a75e44" fill="none" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" transform=" translate(130.57290553904335 96.99634067168556) rotate(47.60112316031905)"/><path d="M-8-8Q-2-15 7-11L10-5 10-1 13 2 10 4 10 8 5 12-2 11Q-10 6-10-1Z" fill="#e3a17b" transform=" translate(132 34) rotate(1.396819584450423)"/><ellipse cx="-5" cy="1" rx="2.6" ry="3.8" fill="#be7652" transform=" translate(132 34) rotate(1.396819584450423)"/><path d="M-5 2Q-7-1-4-1" stroke="#a75e44" fill="none" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" transform=" translate(132 34) rotate(1.396819584450423)"/><path d="M-11 3L-12-3Q-12-13-5-15Q5-17 10-10L10-6Q3-6 1-9L-3-5-5-2-5 3-8 5Z" fill="#243448" transform=" translate(132 34) rotate(1.396819584450423)"/><path d="M5-2L9-1" stroke="#243448" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" transform=" translate(132 34) rotate(1.396819584450423)"/><ellipse cx="7.2" cy="1" rx="0.95" ry="1.1" fill="#182a3f" transform=" translate(132 34) rotate(1.396819584450423)"/><path d="M7 7L10 6.6M-1 10Q3 12 6 10" stroke="#a75e44" fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" transform=" translate(132 34) rotate(1.396819584450423)"/></svg>
+            <p id="demo-phase" class="demo-phase"></p>
+            <div id="demo-controls" class="demo-controls" role="group" aria-label="Kontrol contoh gerakan">
+              <button id="demo-button" class="demo-button" type="button"></button>
+              <button id="demo-step" class="demo-button" type="button">Posisi berikutnya</button>
+            </div>
+          </div>
+          <div class="instructions">
+            <div id="dose" class="dose"></div>
+            <p id="instruction"></p>
+            <p id="next-move" class="next-move" hidden></p>
+          </div>
+        </div>
+        <div class="timer-row" id="timer-row">
+          <div class="timer-overview">
+            <div class="timer-readout">
+              <span class="clock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><span id="time" role="timer">00:45</span><span class="timer-caption" id="timer-caption">Waktu gerakan</span></div>
+            </div>
+            <button class="demo-button sound-button" type="button" id="sound-toggle" aria-label="Suara timer" aria-pressed="true">Suara aktif</button>
+          </div>
+          <div class="timer-actions">
+            <button class="primary" type="button" id="primary"></button>
+            <button class="secondary" type="button" id="early-rest" hidden>Istirahat</button>
+            <button class="secondary" type="button" id="skip"></button>
+          </div>
+        </div>
+        <div class="ending" id="ending" hidden>
+          <span class="ending-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2s-8.8-5-8.8-9.2a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z"/></svg></span>
+          <p id="ending-note"></p>
+          <button class="primary" type="button" id="restart">Kembali ke awal sesi</button>
+        </div>
+      </section>
+      <div class="below-stage" id="below-stage">
+        <button class="stop" type="button" id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Akhiri sesi</button>
+        <p>Kamu bisa berhenti kapan saja.</p>
+      </div>
+      </div>
+      <aside class="panel sequence" aria-labelledby="sequence-title">
+        <h2 id="sequence-title">Urutan gerakan</h2>
+        <p class="sequence-note" id="rest-summary"></p>
+        <ol id="moves"></ol>
+      </aside>
+    </div>
+
+    <details class="panel history"><summary>Riwayat latihan <span id="today"></span></summary><p id="storage"></p><ol id="log"></ol></details>
+    <footer>Home Workout <span aria-hidden="true">·</span> Gerak sesuai kenyamananmu</footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Panduan latihan</h2><button class="secondary close" id="close-guide" type="button">Tutup</button></div>
+    <ul>
+      <li>Siapkan ruang yang lapang, permukaan yang tidak licin, dan kursi kokoh tanpa roda.</li>
+      <li>Pelajari posisi lewat <strong>Putar contoh</strong> atau <strong>Posisi berikutnya</strong>. Tekan <strong>Mulai timer</strong> untuk membuka Mode fokus. Kamu punya lima detik untuk bersiap sebelum setiap gerakan.</li>
+      <li>Matikan <strong>Lanjut otomatis</strong> jika ingin menunggu setelah istirahat. Keluar dari Mode fokus tidak menghentikan timer. Gunakan Jeda untuk berhenti sementara.</li>
+      <li>Angka pengulangan mengikuti contoh di layar. Sesuaikan gerakan dengan kemampuanmu. Riwayat mencatat timer yang selesai, bukan pengukuran gerak tubuh.</li>
+      <li>Panduan suara memakai suara bahasa Indonesia jika tersedia di perangkat. Layar diusahakan tetap menyala selama timer berjalan jika browser mendukungnya.</li>
+      <li>Ketukan timer terdengar setiap detik selama gerakan. Nada berubah pada lima detik terakhir gerakan dan istirahat. Gunakan tombol <strong>Suara timer</strong> untuk menonaktifkannya.</li>
+      <li>Berhenti jika merasa nyeri, pusing, atau tidak enak badan. Jika punya kondisi kesehatan atau cedera yang memengaruhi gerak, tanyakan pilihan latihan kepada tenaga kesehatan.</li>
+    </ul>
+    <p class="guide-source"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener noreferrer">Rujukan NHS untuk push-up dinding, duduk-berdiri, dan angkat tumit</a></p>
+  </dialog>
+  <div class="sr-only" id="announcer" role="status" aria-atomic="true"></div>
+  <script>// The first pose is also rendered at build time. Reuse SVG nodes during playback.
+function picture() {
+  const parts=[], stack=[];
+  let transform='';
+  return {
+    parts,
+    save(){ stack.push(transform); },
+    restore(){ transform=stack.pop(); },
+    translate(x,y){transform+=' translate('+x+' '+y+')';},
+    rotate(r){transform+=' rotate('+(r*180/Math.PI)+')';},
+    scale(x,y){transform+=' scale('+x+' '+y+')';},
+    add(tag,attrs){
+      if(transform) attrs.transform=transform;
+      parts.push({tag,attrs});
+    }
+  };
+}
+function paint(parts) {
+  const root=document.getElementById('exercise-art');
+  parts.forEach(({tag,attrs},i)=>{
+    let el=root.children[i];
+    if(!el || el.localName!==tag){
+      const fresh=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      if(el) el.replaceWith(fresh); else root.appendChild(fresh);
+      el=fresh;
+    }
+    for(const key of el.getAttributeNames()) if(!(key in attrs)) el.removeAttribute(key);
+    for(const key in attrs) if(el.getAttribute(key)!==String(attrs[key])) el.setAttribute(key,attrs[key]);
+  });
+  while(root.children.length>parts.length) root.lastElementChild.remove();
+}
+function shape(c,d,fill){c.add('path',{d,fill});}
+function trace(c,d,stroke,width){c.add('path',{d,stroke,fill:'none','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});}
+function oval(c,cx,cy,rx,ry,fill){c.add('ellipse',{cx,cy,rx,ry,fill});}
+function rounded(c,x,y,width,height,rx,fill){c.add('rect',{x,y,width,height,rx,fill});}
+
+const colors = {
+  ink: '#182a3f',
+  hair: '#243448',
+  near: '#263d59',
+  far: '#64778c',
+  shirt: '#df8049',
+  shirtLight: '#f5a36d',
+  shirtShade: '#bf6038',
+  skin: '#be7652',
+  lightSkin: '#e3a17b',
+  skinShade: '#a75e44',
+  guide: '#6544b6'
+};
+
+// Positive stride raises the right knee. Rotate each segment about its joint.
+function marchPose(stride) {
+  const joint=(x,y,length,angle)=>[x+length*Math.sin(angle),y+length*Math.cos(angle)];
+  const arm=(side)=>{
+    const swing=side*stride;
+    const elbow=joint(127+side*4,60,23,-.26+.59*swing);
+    return [...elbow,...joint(...elbow,20,.74+.88*swing)];
+  };
+  const leg=(side)=>{
+    const lift=Math.max(0,-side*stride);
+    const knee=joint(124+side*3,96,22,.09+1.26*lift);
+    return [...knee,...joint(...knee,23.25,-.09-.36*lift)];
+  };
+  return [132,34,127,55,124,98,...arm(-1),...arm(1),...leg(-1),...leg(1)];
+}
+
+const demos = {
+  march: {
+    labels: ['Kedua kaki menapak', 'Angkat lutut kanan', 'Kedua kaki menapak', 'Angkat lutut kiri'],
+    poses: [0,1,0,-1],
+    travel: 520,
+    arrows: ['', 'M165 126q9-14 3-29', '', 'M165 126q9-14 3-29']
+  },
+  wall: {
+    labels: ['Lengan lurus, telapak menempel', 'Tekuk siku, dekati dinding', 'Dorong kembali'],
+    poses: [
+      [145,39,137,61,114,100, 163,66,197,67,169,61,197,62, 103,121,93,141,112,121,103,141],
+      [177,54,167,73,131,105, 157,97,197,67,164,89,197,62, 111,123,93,141,122,124,103,141],
+      [145,39,137,61,114,100, 163,66,197,67,169,61,197,62, 103,121,93,141,112,121,103,141]
+    ],
+    arrows: ['', 'M148 22q18 2 29 12', 'M177 34q-10-10-29-12']
+  },
+  chair: {
+    labels: ['Duduk, telapak kaki menapak', 'Condongkan badan ke depan', 'Berdiri tegak', 'Duduk kembali perlahan'],
+    poses: [
+      [111,57,104,79,101,113, 125,90,151,84,124,83,147,78, 137,112,138,141,145,111,149,141],
+      [137,62,126,82,104,112, 147,92,169,88,143,86,164,80, 140,112,138,141,147,111,149,141],
+      [146,33,140,53,139,96, 147,79,145,106,151,76,153,103, 137,119,138,141,149,119,149,141],
+      [111,57,104,79,101,113, 125,90,151,84,124,83,147,78, 137,112,138,141,145,111,149,141]
+    ],
+    arrows: ['', 'M110 29q20-1 36 10', 'M174 91Q177 65 166 43', 'M79 55q-14 24-8 46']
+  },
+  calf: {
+    labels: ['Telapak kaki menapak', 'Angkat tumit, ujung kaki tetap menapak', 'Turunkan tumit perlahan'],
+    poses: [
+      [104,36,101,57,99,99, 128,72,164,68,133,67,171,68, 96,120,94,141,105,120,104,141],
+      [110,20,107,41,104,83, 134,57,164,68,138,53,171,68, 103,104,102,125,112,104,112,125],
+      [104,36,101,57,99,99, 128,72,164,68,133,67,171,68, 96,120,94,141,105,120,104,141]
+    ],
+    arrows: ['', 'M73 139v-24', 'M73 115v24']
+  },
+  shoulder: {
+    labels: ['Rilekskan bahu', 'Angkat bahu', 'Putar bahu ke belakang', 'Turunkan bahu',
+      'Angkat bahu dari belakang', 'Putar bahu ke depan', 'Turunkan bahu'],
+    offsets: [[0,0], [0,-9], [-8,-5], [0,0], [-8,-5], [4,-9], [0,0]],
+    arrows: ['', 'M175 72q8-14-2-22', 'M175 72q8-14-2-22', 'M175 72q8-14-2-22',
+      'M173 50q10 8 2 22', 'M173 50q10 8 2 22', 'M173 50q10 8 2 22']
+  },
+  breathe: {
+    labels: ['Tarik napas perlahan', 'Hembuskan napas perlahan'],
+    poses: [
+      [116,54,109,75,101,112, 120,101,136,99,125,96,139,96, 142,111,140,141,151,109,150,141],
+      [116,54,109,75,101,112, 120,101,136,99,125,96,139,96, 142,111,140,141,151,109,150,141]
+    ],
+    travel: 1550
+  }
+};
+
+const shoulderPose = ([dx, dy]) => [
+  133,34,124 + dx,55 + dy,123,98,
+  119 + dx,80 + dy,122 + dx,104 + dy,130 + dx,80 + dy,133 + dx,103 + dy,
+  115,120,112,141,128,120,129,141
+];
+demos.shoulder.poses = demos.shoulder.offsets.map(shoulderPose);
+
+function drawSupport(c, key) {
+  if (key === 'wall') {
+    rounded(c, 199, 17, 29, 130, 4, '#dce6f9');
+    trace(c, 'M199 18v129', '#526a99', 3);
+    trace(c, 'M206 45h22m-22 26h22m-22 26h22m-22 26h22', '#a7badf', 1.4);
+  }
+  if (key === 'chair' || key === 'breathe') {
+    trace(c, 'M72 61l8 55-4 30m4-5h43m-34-24-3 29m35-30 4 30m6-30 4 30', '#6d83ad', 3.5);
+    trace(c, 'M72 61h11l9 53', '#50658d', 4);
+    rounded(c, 77, 112, 62, 8, 3, '#526b98');
+  }
+  if (key === 'calf') {
+    trace(c, 'M166 68l-8 45-3 33m17-78-5 45m-5 28h53m-8-28 7 33m3-33 7 33', '#6d83ad', 3.5);
+    trace(c, 'M164 68h11', '#50658d', 5);
+    rounded(c, 156, 109, 66, 8, 3, '#526b98');
+  }
+}
+
+// Draw an articulated, flat-vector adult male instructor. The original keyframes
+// control joints; filled tapered silhouettes keep limbs readable through movement.
+function limb(c, x1, y1, x2, y2, w1, w2, color) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  if (length < .01) return;
+  c.save();
+  c.translate(x1, y1);
+  c.rotate(Math.atan2(y2 - y1, x2 - x1));
+  shape(c, `M0 ${-w1/2} Q${length*.53} ${-w1*.48} ${length} ${-w2/2} Q${length+w2*.26} 0 ${length} ${w2/2} Q${length*.53} ${w1*.48} 0 ${w1/2} Q${-w1*.26} 0 0 ${-w1/2}Z`, color);
+  c.restore();
+}
+
+function hand(c, x, y, ex, ey, far, wall) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(wall ? -Math.PI/2 : Math.atan2(y-ey, x-ex));
+  shape(c, 'M-3.1-3.3Q.7-4.1 3.8-2.5L6.2-.8Q7.5 1 5.1 3L1.5 3.8-3.5 2.4Z', far ? '#bb7958' : colors.lightSkin);
+  trace(c, 'M2.8-1.3L4.7-.8', far ? '#98634e' : colors.skinShade, .45);
+  c.restore();
+}
+
+function sneaker(c, x, y, toeX, toeY, far) {
+  const angle = Math.atan2(toeY-y, toeX-x);
+  c.save();
+  c.translate(x,y);
+  c.rotate(angle);
+  const length = Math.min(18, Math.max(13, Math.hypot(toeX-x,toeY-y)));
+  shape(c, `M-5-3Q-2-7 2-5L${length*.57} -2Q${length} -2 ${length} 2.5L${length} 4L-5 4Z`, far ? '#d0dce4' : '#fcfaf8');
+  shape(c, `M-5 3L${length} 3Q${length+1} 4 ${length} 5L-5 5Z`, far ? '#738da2' : '#304b62');
+  trace(c, `M3-3L6-2 M6-2L9-1`, '#8da4b6', .9);
+  c.restore();
+}
+
+function drawFigure(c, key, pose, lift, active) {
+  const [hx, hy, sx, sy, px, py, ex1, ey1, wx1, wy1, ex2, ey2, wx2, wy2,
+    kx1, ky1, ax1, ay1, kx2, ky2, ax2, ay2] = pose;
+  const lean = Math.atan2(sx-px, py-sy);
+  const shoulderWidth = 12;
+  const leg = (kx, ky, ax, ay, near) => {
+    const side = near ? -1 : 1;
+    const hipX = px + side*3;
+    const base = near ? colors.near : colors.far;
+    limb(c, hipX,py-2,kx,ky,16,11.5,base);
+    oval(c,kx,ky,5.8,5.8,base);
+    limb(c,kx,ky,ax,ay,11.5,7.5,base);
+    // A seam and cuff visually separate the thigh, shin and shoe.
+    if (near) trace(c,`M${hipX-2} ${py+4}L${kx-2} ${ky-1}L${ax-1.5} ${ay-4}`,'#49617a',.9);
+    oval(c,ax,ay-1,3.8,2.5,near ? '#20354c' : '#4c6278');
+    if (key === 'calf') {
+      sneaker(c,ax-2,ay+1,ax+10-5*lift,144,!near);
+    } else sneaker(c,ax,ay,ax+12,ay+2,!near);
+  };
+  const arm = (ex,ey,wx,wy,near) => {
+    const side = near ? -1 : 1;
+    const ox = sx + side*4;
+    const oy = sy+5;
+    const fill = near ? colors.lightSkin : colors.skin;
+    limb(c,ox,oy,ex,ey,10,7,fill);
+    oval(c,ex,ey,3.6,3.6,fill);
+    limb(c,ex,ey,wx,wy,7.1,4.9,fill);
+    const sleeveX = ox+(ex-ox)*.46, sleeveY = oy+(ey-oy)*.46;
+    limb(c,ox,oy,sleeveX,sleeveY,13,11,near ? colors.shirtLight : colors.shirtShade);
+    hand(c,wx,wy,ex,ey,!near,key==='wall');
+  };
+  leg(kx2,ky2,ax2,ay2,false);
+  arm(ex2,ey2,wx2,wy2,false);
+  leg(kx1,ky1,ax1,ay1,true);
+  // Broad shoulders, fitted crew-neck shirt and naturally tapered waist.
+  c.save();
+  c.translate(sx,sy);
+  c.rotate(lean);
+  const torsoHeight = Math.hypot(px-sx,py-sy);
+  const top = -2, bottom = torsoHeight;
+  shape(c,`M${-shoulderWidth} 4 Q${-shoulderWidth-1} -2 -7 -5L7 -5Q${shoulderWidth+1} -2 ${shoulderWidth} 4L${10} ${bottom-3}Q0 ${bottom+3} ${-10} ${bottom-3}Z`,colors.shirt);
+  shape(c,`M${-shoulderWidth} 4Q-6 -1 -3 1L-5 ${bottom-4}L${-10} ${bottom-3}Z`,colors.shirtLight);
+  shape(c,`M${shoulderWidth} 4L${10} ${bottom-3}Q4 ${bottom} 0 ${bottom-1}L5 4Z`,colors.shirtShade);
+  trace(c,`M-7 -3Q0 5 7 -3`,'#983f2a',1.5);
+  trace(c,`M-8 ${bottom-5}Q0 ${bottom-2} 8 ${bottom-5}`,'#b65d37',.8);
+  c.restore();
+  // Short neck, squared jaw, dark cropped hair, and restrained facial detail.
+  limb(c,hx-3,hy+8,sx,sy-1,9,8,colors.skin);
+  arm(ex1,ey1,wx1,wy1,true);
+  c.save(); c.translate(hx,hy); c.rotate(lean*.35);
+    shape(c,'M-8-8Q-2-15 7-11L10-5 10-1 13 2 10 4 10 8 5 12-2 11Q-10 6-10-1Z',colors.lightSkin);
+    oval(c,-5,1,2.6,3.8,colors.skin);
+    trace(c,'M-5 2Q-7-1-4-1',colors.skinShade,.65);
+    shape(c,'M-11 3L-12-3Q-12-13-5-15Q5-17 10-10L10-6Q3-6 1-9L-3-5-5-2-5 3-8 5Z',colors.hair);
+    trace(c,'M5-2L9-1',colors.hair,1);
+    oval(c,7.2,1,.95,1.1,colors.ink);
+    trace(c,'M7 7L10 6.6M-1 10Q3 12 6 10',colors.skinShade,.8);
+  c.restore();
+  if(key==='wall') trace(c,'M197 60v10',colors.skin,3.8);
+}
+
+function exerciseParts(key, index = 0, next = index, progress = 0) {
+  const c = picture();
+  rounded(c, 28, 4, 204, 152, 16, '#f7f9fd');
+  oval(c, 130, 147, 91, 5, '#e0e7ef');
+  trace(c, 'M32 149h196', '#b7c5d9', 1.2);
+  if (key === 'rest') {
+    trace(c, 'M133 127c-10-27-26-37-48-43 1 23 16 45 48 47 30-1 46-23 50-47-23 4-41 18-50 43zM113 100c0-19 8-33 20-42 13 11 20 23 20 42', '#3d796a', 3);
+    trace(c, 'M73 69h12m-6-6v12m99-5h12m-6-6v12', '#7da99b', 2);
+    return c.parts;
+  }
+
+  const { poses, arrows } = demos[key];
+  const pose = key === 'march'
+    ? marchPose(poses[index] + (poses[next] - poses[index]) * progress)
+    : poses[index].map((value, i) => value + (poses[next][i] - value) * progress);
+  const active = progress > 0 ? next : index;
+  const lift = (141 - pose[17]) / 16;
+  drawSupport(c, key);
+  drawFigure(c, key, pose, lift, active);
+  if (arrows?.[active]) {
+    trace(c, arrows[active], colors.guide, 2.7);
+    const end = {
+      march: [[0,0,0],[168,97,-1.95],[0,0,0],[168,97,-1.95]],
+      wall: [[0,0,0],[177,34,.7],[148,22,-3]],
+      chair: [[0,0,0],[146,39,.65],[166,43,-1.9],[71,101,1.33]],
+      calf: [[0,0,0],[73,115,-Math.PI / 2],[73,139,Math.PI / 2]],
+      shoulder: [[0,0,0],[173,50,-2.29],[173,50,-2.29],[173,50,-2.29],
+        [175,72,2.12],[175,72,2.12],[175,72,2.12]]
+    }[key][active];
+    const [x, y, angle] = end;
+    const wing = side => `${x - 7 * Math.cos(angle + side * .6)} ${y - 7 * Math.sin(angle + side * .6)}`;
+    trace(c, `M${wing(-1)}L${x} ${y}L${wing(1)}`, colors.guide, 2.7);
+  }
+  if (key === 'breathe') {
+    const size = 9 + 13 * (1 - (index + (next - index) * progress));
+    c.add('circle',{cx:185,cy:66,r:size,fill:'#d9c9fa',stroke:colors.guide,'stroke-width':2.3});
+  }
+  return c.parts;
+}
+function drawExercise(...args) { paint(exerciseParts(...args)); }
+
+const shoulder = {
+  key: 'shoulder',
+  title: 'Putar bahu',
+  seconds: 35,
+  reps: '4 kali tiap arah',
+  instruction: 'Duduk atau berdiri tegak dengan lengan rileks. Putar kedua bahu ke belakang perlahan, lalu ganti arah. Buat putaran kecil jika lebih nyaman.'
+};
+
+const plans = {
+  light: {
+    rest: 30,
+    moves: [
+      { key: 'march', title: 'Jalan di tempat', seconds: 45, instruction: 'Berdiri tegak dan angkat kaki bergantian setinggi yang nyaman. Ayunkan lengan pelan dan jaga tempo agar kamu masih bisa berbicara.' },
+      { key: 'wall', title: 'Push-up dinding', seconds: 45, reps: '5 kali', instruction: 'Hadap dinding sejauh satu lengan. Tempelkan telapak tangan setinggi dada. Tekuk siku perlahan dengan badan lurus, lalu dorong kembali.' },
+      { key: 'chair', title: 'Duduk dan berdiri', seconds: 45, reps: '5 kali', instruction: 'Duduk di kursi kokoh tanpa roda, dengan telapak kaki menapak. Condong sedikit ke depan, berdiri pelan, lalu duduk kembali dengan terkendali.' },
+      { key: 'calf', title: 'Angkat tumit', seconds: 45, reps: '6 kali', instruction: 'Pegang sandaran kursi yang stabil. Angkat kedua tumit perlahan, lalu turunkan kembali dengan terkendali.' },
+      shoulder
+    ]
+  },
+  recovery: {
+    rest: 20,
+    moves: [
+      { ...shoulder, seconds: 30, reps: '3 kali tiap arah' },
+      { key: 'march', title: 'Jalan di tempat', seconds: 30, instruction: 'Langkahkan kaki bergantian dengan pelan. Angkat kaki sedikit saja dan biarkan lengan rileks.' },
+      { key: 'breathe', title: 'Napas tenang', seconds: 45, instruction: 'Duduk nyaman dengan kaki menapak dan bahu rileks. Bernapas perlahan dengan ritme alami, tanpa menahan napas.' }
+    ]
+  }
+};
+
+const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const playIcon = icon('<path d="m9 5 11 7-11 7z"/>');
+const pauseIcon = icon('<path d="M8 5v14M16 5v14"/>');
+const skipIcon = icon('<path d="m5 5 10 7-10 7zM19 5v14"/>');
+const speaker = '<path d="M4 9v6h4l5 4V5L8 9z"/>';
+const soundOnIcon = icon(speaker + '<path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>');
+const soundOffIcon = icon(speaker + '<path d="m16 10 4 4m0-4-4 4"/>');
+const countdownSeconds = 5;
+const soundPreferenceKey = 'home-workout-timer-sound';
+const byId = id => document.getElementById(id);
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const stackedLayout = matchMedia('(max-width: 880px)');
+const ui = Object.fromEntries([
+  'stage-label', 'stage-title', 'timer-state', 'exercise-body', 'exercise-art', 'demo-button', 'demo-step', 'demo-phase', 'demo-controls', 'dose',
+  'instruction', 'next-move', 'timer-row', 'time', 'timer-caption', 'sound-toggle', 'primary', 'early-rest', 'skip',
+  'ending', 'ending-note', 'restart', 'moves', 'rest-summary', 'below-stage', 'stop', 'announcer', 'guide',
+  'open-guide', 'close-guide'
+].map(id => [id, byId(id)]));
+
+let mode = 'light';
+let index = 0;
+let phase = 'move';
+let status = 'ready';
+let remaining = plans.light.moves[0].seconds * 1000;
+let deadline = 0;
+let interval = 0;
+let demoFrame = 0;
+let demoPose = 0;
+let demoElapsed = 0;
+let stopped = false;
+let lastTimerSecond = 0;
+let soundEnabled = true;
+let audioContext;
+let audioVolume;
+
+try {
+  soundEnabled = localStorage.getItem(soundPreferenceKey) !== 'off';
+} catch {
+  // The control still works when the browser blocks storage.
+}
+
+const currentPlan = () => plans[mode];
+const currentMove = () => currentPlan().moves[index];
+const hasNext = () => index + 1 < currentPlan().moves.length;
+const dose = move => move.reps || `${move.seconds} detik`;
+const demoTiming = demo => {
+  const hold = demo.travel ? 80 : 480;
+  const travel = demo.travel ?? 720;
+  return { hold, travel, stepLength: hold + travel };
+};
+
+function buttonLabel(button, label, mark = '') {
+  button.innerHTML = `${mark}${label}`;
+}
+
+function announce(message) {
+  ui.announcer.textContent = message;
+}
+
+function renderSoundControl() {
+  ui['sound-toggle'].setAttribute('aria-pressed', String(soundEnabled));
+  buttonLabel(ui['sound-toggle'], soundEnabled ? 'Suara aktif' : 'Suara mati', soundEnabled ? soundOnIcon : soundOffIcon);
+}
+
+function enableAudio() {
+  if (!soundEnabled) return;
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      audioContext = new AudioContextClass();
+    } catch {
+      return;
+    }
+    audioVolume = audioContext.createGain();
+    audioVolume.connect(audioContext.destination);
+  }
+  audioVolume.gain.value = 1;
+  if (audioContext.state !== 'running') audioContext.resume().catch(() => {});
+}
+
+function playTimerSound(kind) {
+  if (!soundEnabled || audioContext?.state !== 'running') return;
+  const sounds = {
+    beat: { pitch: 520, length: .055, level: .08 },
+    warning: { pitch: 830, length: .15, level: .18 },
+    finish: { pitch: 620, endPitch: 970, length: .28, level: .16 }
+  };
+  const { pitch, endPitch = pitch, length, level } = sounds[kind];
+  const now = audioContext.currentTime;
+  const tone = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  tone.frequency.setValueAtTime(pitch, now);
+  tone.frequency.exponentialRampToValueAtTime(endPitch, now + length);
+  envelope.gain.setValueAtTime(.001, now);
+  envelope.gain.linearRampToValueAtTime(level, now + .01);
+  envelope.gain.exponentialRampToValueAtTime(.001, now + length);
+  tone.connect(envelope);
+  envelope.connect(audioVolume);
+  tone.start(now);
+  tone.stop(now + length);
+}
+
+const stage = document.querySelector('.stage');
+const auto = byId('auto');
+const focusBtn = byId('focus');
+const historyKey = 'hw-log-v1';
+let records = [], completed = new Set(), skipped = new Set(), sessionId = 0;
+let canSave = true;
+try {
+  records = JSON.parse(localStorage.getItem(historyKey) || '[]');
+  auto.checked = localStorage.getItem('hw-auto') !== 'off';
+} catch { canSave = false; }
+if (!Array.isArray(records)) records = [];
+function historyView() {
+  const today = records.filter(r => new Date(r.id).toDateString() === new Date().toDateString());
+  byId('today').textContent = 'Hari ini · ' + today.reduce((n,r)=>n+r.count,0) + ' gerakan selesai';
+  byId('storage').textContent = canSave ? 'Tersimpan di browser ini. Hanya timer gerakan yang tuntas dihitung selesai.' : 'Penyimpanan tidak tersedia. Riwayat baru hanya tampil sampai halaman ditutup.';
+  byId('log').replaceChildren(...records.map(r=>{
+    const li = document.createElement('li');
+    li.textContent = new Date(r.id).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) + ' · ' + r.name + ' · ' + r.count + '/' + r.total + ' selesai · ' + r.skips + ' dilewati';
+    return li;
+  }));
+}
+function record(done) {
+  if (done) { completed.add(index); skipped.delete(index); }
+  else if (!completed.has(index)) skipped.add(index);
+  sessionId ||= Date.now();
+  const row = {id:sessionId,name:document.querySelector('.mode-active strong').textContent,count:completed.size,total:currentPlan().moves.length,skips:skipped.size};
+  records = [row,...records.filter(r=>r.id!==sessionId)];
+  try { localStorage.setItem(historyKey,JSON.stringify(records)); } catch { canSave=false; }
+  historyView();
+}
+function resetLog(){ completed.clear(); skipped.clear(); sessionId=0; }
+historyView();
+auto.onchange = () => {
+  try { localStorage.setItem('hw-auto',auto.checked?'on':'off'); } catch {}
+  if(auto.checked && status==='done') advance();
+};
+let synth;
+try { synth=window.speechSynthesis; } catch {}
+function speak(text) {
+  if (!soundEnabled || !synth || !window.SpeechSynthesisUtterance) return;
+  try {
+    synth.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'id-ID';
+    const voice = synth.getVoices().find(v=>/^id([-_]|$)/i.test(v.lang));
+    if(voice) msg.voice=voice;
+    else if(synth.getVoices().length) return;
+    synth.speak(msg);
+  } catch {}
+}
+let lock, requesting=false;
+async function keepAwake() {
+  if(status!=='running'||document.hidden) {
+    const old=lock; lock=null;
+    if(old) await old.release().catch(()=>{});
+    return;
+  }
+  if(lock || requesting || !navigator.wakeLock) return;
+  requesting=true;
+  try {
+    const held=await navigator.wakeLock.request('screen');
+    lock=held;
+    held.onrelease=()=>{if(lock===held)lock=null;};
+    if(status!=='running'||document.hidden) keepAwake();
+  } catch {} finally { requesting=false; }
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && status==='running') pauseTimer();
+  keepAwake();
+});
+function focusMode(on) {
+  document.body.classList.toggle('focused',on);
+  focusBtn.setAttribute('aria-pressed',String(on));
+  focusBtn.querySelector('span').textContent=on?'Keluar fokus':'Mode fokus';
+  if(on) {
+    if(document.documentElement.requestFullscreen && !document.fullscreenElement)
+      document.documentElement.requestFullscreen().catch(()=>{});
+    stage.scrollTop=0;
+    ui.primary.focus({preventScroll:true});
+  } else {
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    stage.scrollIntoView({block:'center'});
+  }
+}
+focusBtn.onclick=()=>focusMode(!document.body.classList.contains('focused'));
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement && document.body.classList.contains('focused')) focusMode(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && document.body.classList.contains('focused')) focusMode(false);
+});
+function prepare() {
+  phase='prep'; remaining=5000;
+  resetDemo();
+  startTimer(); playTimerSound('warning');
+  speak('Bersiap. '+currentMove().title);
+  announce('Bersiap lima detik. '+currentMove().title);
+}
+function advance(){
+  openMove(index+1,false);
+  prepare();
+}
+function repInfo(elapsed) {
+  const m=currentMove();
+  if(!m.reps) return null;
+  const n=parseInt(m.reps,10), shoulder=m.key==='shoulder';
+  const cycles=n*(shoulder?2:1);
+  const pos=Math.min(cycles-0.000001,Math.max(0,elapsed/(m.seconds*1000)*cycles));
+  const rep=Math.floor(pos);
+  const path=shoulder?(rep<n?[0,1,2,3]:[3,4,5,6]):demos[m.key].poses.map((_,i)=>i);
+  const step=(pos-rep)*(path.length-1), i=Math.floor(step);
+  return {a:path[i],b:path[i+1],t:step-i,label:'Ulangan '+(rep%n+1)+' dari '+n+(shoulder?(rep<n?' · ke belakang':' · ke depan'):'')};
+}
+
+function displayTime() {
+  const duration = phase==='prep'?5000:phase==='rest'?currentPlan().rest*1000:currentMove().seconds*1000;
+  stage.style.setProperty('--arc',Math.max(0,remaining/duration*360)+'deg');
+  const info = phase==='move' && status!=='ready' && repInfo(duration-remaining);
+  if(info && ui.dose.textContent!==info.label) ui.dose.textContent=info.label;
+  const seconds = Math.ceil(remaining / 1000);
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const formatted = `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
+  if (ui.time.textContent !== formatted) ui.time.textContent = formatted;
+
+  const countdown = seconds > 0 && seconds <= countdownSeconds && (status === 'running' || status === 'paused');
+  ui['timer-row'].toggleAttribute('data-countdown', countdown);
+  const caption = phase==='prep'?'Bersiap':status==='done'?'Siap lanjut':countdown ? 'Detik terakhir' : phase === 'rest' ? 'Waktu istirahat'
+    : currentMove().reps ? 'Batas waktu' : 'Waktu gerakan';
+  if (ui['timer-caption'].textContent !== caption) ui['timer-caption'].textContent = caption;
+}
+
+function updateSequence() {
+  ui['rest-summary'].textContent = `${currentPlan().rest} detik istirahat antargerakan`;
+  ui.moves.replaceChildren(...currentPlan().moves.map((move, position) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.className = 'move-item';
+    button.type = 'button';
+    button.dataset.index = position;
+    for (const [className, value] of [
+      ['position', position + 1], ['move-name', move.title], ['move-dose', dose(move)]
+    ]) {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = value;
+      button.append(span);
+    }
+    item.append(button);
+    return item;
+  }));
+}
+
+function updateDemoButton() {
+  ui['demo-button'].hidden = false;
+  const label = demoFrame ? 'Jeda contoh' : demoElapsed ? 'Lanjutkan contoh' : 'Putar contoh';
+  buttonLabel(ui['demo-button'], label, demoFrame ? pauseIcon : playIcon);
+}
+
+function pauseDemo() {
+  cancelAnimationFrame(demoFrame);
+  demoFrame = 0;
+  updateDemoButton();
+}
+
+function showDemoPose(index, next = index, progress = 0) {
+  const key = currentMove().key;
+  const label = demos[key].labels[progress > 0 ? next : index];
+  drawExercise(key, index, next, progress);
+  if (ui['demo-phase'].textContent !== label) ui['demo-phase'].textContent = label;
+}
+
+let motionOptIn=false;
+function playDemo() {
+  if (phase !== 'move' || (reducedMotion.matches && !motionOptIn) || demoFrame) return;
+
+  const demo = demos[currentMove().key];
+  const { hold, travel, stepLength } = demoTiming(demo);
+  const start = performance.now() - demoElapsed;
+  const animate = now => {
+    if(status==='running' && currentMove().reps) {
+      const r=repInfo(currentMove().seconds*1000-(deadline-now));
+      showDemoPose(r.a,r.b,r.t*r.t*(3-2*r.t));
+      demoFrame=requestAnimationFrame(animate);
+      return;
+    }
+    demoElapsed = Math.max(0, now - start) % (demo.poses.length * stepLength);
+    const pose = Math.floor(demoElapsed / stepLength);
+    const next = (pose + 1) % demo.poses.length;
+    const t = Math.max(0, (demoElapsed % stepLength - hold) / travel);
+    const eased = t * t * (3 - 2 * t);
+    demoPose = eased > 0 ? next : pose;
+    showDemoPose(pose, next, eased);
+    demoFrame = requestAnimationFrame(animate);
+  };
+  demoFrame = requestAnimationFrame(animate);
+  updateDemoButton();
+}
+
+function resetDemo() {
+  demoPose = 0;
+  demoElapsed = 0;
+  pauseDemo();
+  if (phase === 'rest') drawExercise('rest');
+  if (phase === 'move' || phase==='prep') showDemoPose(0);
+}
+
+function render() {
+  keepAwake();
+  stage.dataset.phase=phase;
+  const preparing=phase==='prep';
+  const resting = phase === 'rest';
+  byId('track').replaceChildren(...currentPlan().moves.map((_,i)=>{
+    const part=document.createElement('span');
+    part.className=completed.has(i)?'complete':skipped.has(i)?'passed':i===index?'active':'';
+    return part;
+  }));
+  const ended = phase === 'end';
+  const move = currentMove();
+  ui['stage-label'].textContent = ended ? 'SESI' : resting ? 'JEDA ANTARGERAKAN' : `GERAKAN ${index + 1} DARI ${currentPlan().moves.length}`;
+  ui['stage-title'].textContent = ended ? (stopped ? 'Sesi diakhiri' : 'Sesi berakhir') : resting ? 'Waktu istirahat' : move.title;
+  const state = { ready: 'Siap mulai', running: 'Berjalan', paused: 'Dijeda', done: 'Siap lanjut' };
+  ui['timer-state'].hidden = ended;
+  ui['timer-state'].dataset.state = status;
+  ui['timer-state'].textContent = state[status];
+  ui['exercise-body'].hidden = ended;
+  ui['timer-row'].hidden = ended;
+  ui['below-stage'].hidden = ended;
+  ui.ending.hidden = !ended;
+  if (ended) ui['ending-note'].textContent = stopped ? 'Kamu bisa kembali kapan saja.' : 'Ambil waktu untuk beristirahat sesuai kebutuhanmu.';
+  ui.moves.querySelectorAll('button').forEach((button, position) => {
+    if (position === index && phase === 'move') button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  if (ended) {
+    ui['ending-note'].textContent=completed.size+' dari '+currentPlan().moves.length+' gerakan selesai · '+skipped.size+' dilewati';
+    return;
+  }
+  ui['exercise-art'].setAttribute('aria-label', resting ? 'Ilustrasi istirahat' : `Animasi instruktur laki-laki: ${move.title.toLowerCase()}`);
+  ui['demo-controls'].hidden = resting || status!=='ready';
+  ui['demo-phase'].hidden = resting || preparing;
+  ui.dose.textContent = resting ? `${currentPlan().rest} detik` : move.reps ? `${move.reps} · Sesuai kemampuan` : dose(move);
+  ui.instruction.textContent = resting ? 'Atur napas dan rileks. Ambil waktu tambahan bila perlu.' : move.instruction;
+  ui['next-move'].hidden = false;
+  ui['next-move'].textContent=hasNext()?'Berikutnya · '+currentPlan().moves[index+1].title:'Gerakan terakhir';
+  if (resting) ui['next-move'].textContent = `Berikutnya · ${currentPlan().moves[index + 1].title}`;
+  const primaryLabels = { ready: 'Mulai timer', running: 'Jeda timer', paused: 'Lanjutkan timer', done: 'Mulai gerakan berikutnya' };
+  buttonLabel(ui.primary, primaryLabels[status], status === 'running' ? pauseIcon : status === 'done' ? '' : playIcon);
+  ui['early-rest'].hidden = preparing || resting || !hasNext() || status === 'ready';
+  ui.skip.hidden = resting && status === 'done';
+  if (!ui.skip.hidden) buttonLabel(ui.skip, resting ? 'Lewati istirahat' : 'Lewati gerakan', skipIcon);
+  displayTime();
+}
+
+function clearTimer() {
+  synth?.cancel();
+  clearInterval(interval);
+  interval = 0;
+}
+
+function openMove(position, message = true) {
+  const focusWillHide = document.activeElement === ui['early-rest'] || ui['demo-controls'].contains(document.activeElement);
+  clearTimer();
+  index = position;
+  phase = 'move';
+  status = 'ready';
+  remaining = currentMove().seconds * 1000;
+  resetDemo();
+  render();
+  if (focusWillHide) ui.primary.focus();
+  if (message) announce(`${currentMove().title}. Siap mulai.`);
+}
+
+function endSession(byChoice) {
+  const shouldFocus = ui['timer-row'].contains(document.activeElement) || ui['below-stage'].contains(document.activeElement);
+  clearTimer();
+  if(document.body.classList.contains('focused')) focusMode(false);
+  phase = 'end';
+  stopped = byChoice;
+  resetDemo();
+  render();
+  announce(ui['stage-title'].textContent);
+  speak('Sesi berakhir');
+  if (shouldFocus) ui['stage-title'].focus();
+}
+
+function startTimer() {
+  clearTimer();
+  status = 'running';
+  lastTimerSecond = Math.ceil(remaining / 1000);
+  deadline = performance.now() + remaining;
+  interval = setInterval(tick, 100);
+  playDemo();
+  render();
+}
+
+function startRest() {
+  const focusWillHide = document.activeElement === ui['early-rest'] || ui['demo-controls'].contains(document.activeElement);
+  phase = 'rest';
+  remaining = currentPlan().rest * 1000;
+  resetDemo();
+  startTimer();
+  speak('Istirahat. Berikutnya, '+currentPlan().moves[index+1].title);
+  announce(`Waktu istirahat. ${currentPlan().rest} detik.`);
+  if (focusWillHide) ui.primary.focus();
+}
+
+function tick() {
+  remaining = Math.max(0, deadline - performance.now());
+  displayTime();
+  const seconds = Math.ceil(remaining / 1000);
+  if (seconds === lastTimerSecond) return;
+  const previousSecond = lastTimerSecond;
+  lastTimerSecond = seconds;
+
+  if (seconds > 0) {
+    if (seconds <= countdownSeconds) {
+      playTimerSound('warning');
+      if(previousSecond>countdownSeconds) speak('Lima detik lagi');
+      if (previousSecond > countdownSeconds) announce(`Sisa ${seconds} detik.`);
+    } else if (phase === 'move') {
+      playTimerSound('beat');
+    }
+    return;
+  }
+
+  playTimerSound('finish');
+  clearTimer();
+  if(phase==='prep'){
+    phase='move'; remaining=currentMove().seconds*1000;
+    resetDemo(); startTimer(); speak('Mulai'); announce(currentMove().title+' dimulai.');
+    return;
+  }
+  if(phase==='move') record(true);
+  if (phase === 'rest') {
+    if(auto.checked) return advance();
+    speak('Tekan mulai jika sudah siap');
+    const focusWillHide = document.activeElement === ui.skip;
+    status = 'done';
+    render();
+    if (focusWillHide) ui.primary.focus();
+    announce('Waktu istirahat habis. Gerakan berikutnya siap dipilih.');
+  } else if (hasNext()) {
+    startRest();
+  } else {
+    endSession(false);
+  }
+}
+
+function pauseTimer() {
+  remaining = Math.max(0, deadline - performance.now());
+  if (remaining === 0) {
+    tick();
+    return;
+  }
+  clearTimer();
+  status = 'paused';
+  pauseDemo();
+  render();
+  announce('Timer dijeda.');
+}
+
+ui.primary.addEventListener('click', () => {
+  if (status === 'running') {
+    pauseTimer();
+  } else if (status === 'done') {
+    advance();
+  } else {
+    const wasPaused = status === 'paused';
+    enableAudio();
+    if(!wasPaused) {
+      if(!document.body.classList.contains('focused')) focusMode(true);
+      prepare();
+      return;
+    }
+    startTimer();
+    announce(wasPaused ? 'Timer dilanjutkan.' : 'Timer dimulai.');
+  }
+});
+
+ui['sound-toggle'].addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  try {
+    localStorage.setItem(soundPreferenceKey, soundEnabled ? 'on' : 'off');
+  } catch {
+    // The preference still applies until this page closes.
+  }
+  if (soundEnabled) enableAudio();
+  else { synth?.cancel(); if(audioVolume) audioVolume.gain.value=0; }
+  renderSoundControl();
+});
+
+ui.skip.addEventListener('click', () => {
+  const proceed=status==='running' && auto.checked;
+  if(phase!=='rest') record(false);
+  if (hasNext()) {
+    openMove(index + 1);
+    if(proceed) prepare();
+  }
+  else endSession(false);
+});
+ui['early-rest'].addEventListener('click', ()=>{record(false);startRest();});
+ui.stop.addEventListener('click', () => endSession(true));
+ui.restart.addEventListener('click', () => {
+  resetLog(); openMove(0);
+  ui['stage-title'].focus();
+});
+ui.moves.addEventListener('click', event => {
+  const button = event.target.closest('button[data-index]');
+  if (!button) return;
+  if(phase==='end') resetLog();
+  if (!button.hasAttribute('aria-current')) openMove(Number(button.dataset.index));
+  if (stackedLayout.matches) {
+    ui['stage-title'].focus({ preventScroll: true });
+    ui['stage-title'].scrollIntoView({ block: 'start' });
+  }
+});
+
+for (const button of modeButtons) {
+  button.addEventListener('click', () => {
+    if (button.dataset.mode === mode) return;
+    resetLog(); mode = button.dataset.mode;
+    modeButtons.forEach(option => {
+      const selected = option === button;
+      option.classList.toggle('mode-active', selected);
+      option.setAttribute('aria-pressed', selected);
+    });
+    updateSequence();
+    openMove(0, false);
+    announce(`${button.querySelector('strong').textContent} dipilih. ${currentMove().title} siap dimulai.`);
+  });
+}
+
+ui['demo-button'].addEventListener('click', () => {
+  if (demoFrame) pauseDemo();
+  else { motionOptIn=true; playDemo(); }
+});
+ui['demo-step'].addEventListener('click', () => {
+  const demo = demos[currentMove().key];
+  pauseDemo();
+  demoPose = (demoPose + 1) % demo.poses.length;
+  demoElapsed = demoPose * demoTiming(demo).stepLength;
+  showDemoPose(demoPose);
+  updateDemoButton();
+  announce(demo.labels[demoPose]);
+});
+reducedMotion.addEventListener?.('change', () => {
+  motionOptIn=false;
+  resetDemo();
+
+  if (status === 'running') playDemo();
+});
+ui['open-guide'].addEventListener('click', () => {
+  if (status === 'running') pauseTimer();
+  else pauseDemo();
+  ui.guide.showModal();
+});
+ui['close-guide'].addEventListener('click', () => ui.guide.close());
+
+renderSoundControl();
+updateSequence();
+openMove(0, false);
+</script>
+</body>
+</html>
